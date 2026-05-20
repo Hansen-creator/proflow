@@ -2,25 +2,86 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e293b;
+
+  /* ================= 1. TEMA DEKORASI BIRU LANGIT ================= */
+  --color-brand: #0284c7;        
+  --color-brand-hover: #0369a1;  
+  --color-brand-light: #f0f9ff;  
+  --color-brand-border: #bae6fd; 
+  --nav-gradient: linear-gradient(to bottom, #0c4a6e, #0f172a, #020617);
 }
 
-@theme inline {
+/* ================= 2. TEMA DEKORASI HIJAU TOSCA (FOREST ADVENTURE) ================= */
+[data-theme="tosca"] {
+  --background: #f4fbf9;
+  --foreground: #0f2d24;
+  --color-brand: #0d9488;        
+  --color-brand-hover: #0f766e;  
+  --color-brand-light: #f0fdfa;  
+  --color-brand-border: #99f6e4; 
+  --nav-gradient: linear-gradient(to bottom, #064e3b, #065f46, #022c22);
+}
+
+/* ================= 3. TEMA DEKORASI SAKURA PINK (ANIME PARADISE) ================= */
+[data-theme="pink"] {
+  --background: #fdf6f7;
+  --foreground: #3a121a;
+  --color-brand: #f43f5e;        
+  --color-brand-hover: #e11d48;  
+  --color-brand-light: #fff1f2;  
+  --color-brand-border: #fed5d7; 
+  --nav-gradient: linear-gradient(to bottom, #4c0519, #881337, #2d000b);
+}
+
+/* Mapping tema v4 menggunakan variabel CSS Native standar */
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-light: var(--color-brand-light);
+  --color-brand-border: var(--color-brand-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
+body, main {
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================= UTILITY ANIMASI KARTUN PREMIUM ================= */
+@keyframes cartoonFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+@keyframes leafSway {
+  0%, 100% { transform: translateX(0px) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateX(8px) rotate(15deg); opacity: 0.8; }
+}
+@keyframes cloudSlide {
+  0%, 100% { transform: translateX(-5px); opacity: 0.2; }
+  50% { transform: translateX(5px); opacity: 0.5; }
+}
+@keyframes bubbleGlow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 15px rgba(244, 63, 94, 0.4); }
+}
+
+.animate-cartoon { animation: cartoonFloat 3.5s ease-in-out infinite; }
+.animate-leaf { animation: leafSway 4s ease-in-out infinite; }
+.animate-cloud { animation: cloudSlide 6s ease-in-out infinite; }
+.animate-glow-box { animation: bubbleGlow 3s ease-in-out infinite; }
+
+body, aside, nav, main, button, input, select, p, h1 {
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Pastikan ini ada di globals.css Anda untuk mendukung animasi modal */
+@keyframes modalPop {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
